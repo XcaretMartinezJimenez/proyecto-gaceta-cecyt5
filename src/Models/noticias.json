@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "titulo": "Convocatoria de Reinscripción Semestre 26-2",
+    "resumen": "Consulta las fechas y requisitos oficiales para tu proceso de reinscripción en el CECyT 5.",
+    "categoria": "Avisos",
+    "archivo": "/reinscripcion.pdf"
+  },
+  {
+    "id": 2,
+    "titulo": "Convocatoria a Tutorías para Recuperación",
+    "resumen": "Las Tutorías De Recuperación Académica (TRA) ayudan a regularizar la trayectoria escolar de los estudiantes en riesgo de rezago escolar.",
+    "categoria": "Recuperación Académica",
+    "archivo": "/tutorias.pdf"
+  },
+  {
+    "id": 3,
+    "titulo": "Portal del SAES",
+    "resumen": "Portal directo a Enlaces del Sistema de Administración Escolar del Centro de Estudios Científicos y Tecnológicos N° 5 'Benito Juárez' IPN.",
+    "categoria": "General",
+    "enlaceExterno": "https://www.saes.cecyt5.ipn.mx/"
+  }
+]
