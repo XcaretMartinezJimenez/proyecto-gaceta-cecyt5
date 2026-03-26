@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 
 const Home = () => {
+  const API_URL = 'https://proyecto-gaceta-cecyt5.onrender.com/api';
+
   const [noticias, setNoticias] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [anchoVentana, setAnchoVentana] = useState(window.innerWidth);
@@ -15,7 +17,7 @@ const Home = () => {
 
   const cargarNoticias = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/noticias');
+      const res = await fetch(`${API_URL}/noticias`);
       const data = await res.json();
       setNoticias(data);
     } catch (error) {
@@ -58,14 +60,17 @@ const Home = () => {
   const manejarAuth = async (e) => {
     e.preventDefault();
     setMensajeAuth('');
-    const endpoint = modoRegistro ? 'http://localhost:3001/api/register' : 'http://localhost:3001/api/login';
+    const endpoint = modoRegistro ? `${API_URL}/register` : `${API_URL}/login`;
+    
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credenciales)
       });
+      
       const data = await res.json();
+
       if (res.ok) {
         if (modoRegistro) {
           setMensajeAuth('Usuario registrado con éxito. Ahora inicia sesión.');
@@ -86,7 +91,7 @@ const Home = () => {
   const publicarNoticia = async (e) => {
     e.preventDefault();
     try {
-      await fetch('http://localhost:3001/api/noticias', {
+      await fetch(`${API_URL}/noticias`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...nuevaNoticia, autor: nombreUsuario })
@@ -105,7 +110,7 @@ const Home = () => {
       const nuevoContenido = prompt("Editar contenido:", noticia.contenido);
       if (nuevoTitulo && nuevoContenido) {
         try {
-          await fetch(`http://localhost:3001/api/noticias/${noticia.id || noticia._id}`, {
+          await fetch(`${API_URL}/noticias/${noticia.id || noticia._id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...noticia, titulo: nuevoTitulo, contenido: nuevoContenido })
@@ -117,9 +122,9 @@ const Home = () => {
   };
 
   const eliminarNoticia = async (id) => {
-    if (window.confirm("¿Estás seguro de que quieres eliminar esta noticia permanentemente?")) {
+    if (window.confirm("¿Estás seguro de que quieres eliminar esta noticia?")) {
       try {
-        await fetch(`http://localhost:3001/api/noticias/${id}`, { method: 'DELETE' });
+        await fetch(`${API_URL}/noticias/${id}`, { method: 'DELETE' });
         cargarNoticias();
       } catch (error) { console.error(error); }
     }
@@ -137,11 +142,14 @@ const Home = () => {
           <form onSubmit={manejarAuth} style={{ padding: '30px', border: '1px solid #ccc', borderRadius: '10px', width: '300px', background: '#f9f9f9', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }}>
             <h2 style={{ color: '#6A1B32', textAlign: 'center', marginTop: '0' }}>{modoRegistro ? 'REGISTRO' : 'INICIAR SESIÓN'}</h2>
             {mensajeAuth && <p style={{ color: mensajeAuth.includes('éxito') ? 'green' : 'red', textAlign: 'center', fontWeight: 'bold' }}>{mensajeAuth}</p>}
+            
             {modoRegistro && (
               <input type="text" placeholder="Nombre Completo" required value={credenciales.nombre} onChange={(e) => setCredenciales({...credenciales, nombre: e.target.value})} style={{ display: 'block', marginBottom: '15px', width: '100%', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
             )}
+            
             <input type="email" placeholder="Correo" required value={credenciales.correo} onChange={(e) => setCredenciales({...credenciales, correo: e.target.value})} style={{ display: 'block', marginBottom: '15px', width: '100%', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
             <input type="password" placeholder="Contraseña" required value={credenciales.password} onChange={(e) => setCredenciales({...credenciales, password: e.target.value})} style={{ display: 'block', marginBottom: '20px', width: '100%', padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+            
             <button type="submit" style={{ width: '100%', padding: '10px', background: '#6A1B32', color: 'white', border: 'none', borderRadius: '5px', fontWeight: 'bold', fontSize: '16px' }}>{modoRegistro ? 'Registrarme' : 'Entrar'}</button>
             <button type="button" onClick={() => { setModoRegistro(!modoRegistro); setMensajeAuth(''); }} style={{ marginTop: '15px', background: 'none', border: 'none', color: '#6A1B32', textDecoration: 'underline', cursor: 'pointer', width: '100%' }}>{modoRegistro ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate aquí'}</button>
           </form>
